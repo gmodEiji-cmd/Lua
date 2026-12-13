@@ -18,4 +18,17 @@ hook.Add("PlayerSay", "CustomChatCommands", function(ply, text)
         PrintMessage(HUD_PRINTTALK, "[" .. ply:Nick() .. ": " .. string.sub(text, string.len(explode[1]) + 1) .. "] - " .. table.Random(Rand1))
         return ""
     end
+	if ( string.lower(explode[1]) == "/do" ) then
+		PrintMessage( HUD_PRINTTALK, string.lower(string.sub(text, 4, string.len(text))));
+		return ""
+	end
+	
+	if ( string.lower(explode[1]) == "/ta" ) then
+		for i = 1, #player.GetHumans() do
+			if(player.GetHumans()[i]:Nick():lower():find(explode[table.Count(explode)]:lower(), 1, true)) then
+				PrintMessage( HUD_PRINTTALK, ply:Nick()..string.lower(" "..string.sub(text, 4, string.len(text)-string.len(explode[table.Count(explode)])).." ")..player.GetHumans()[i]:Nick());
+				return ""
+			end
+		end
+    end
 end)

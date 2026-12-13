@@ -1,0 +1,21 @@
+local Rand1 = {
+    "Определённо да!", "Конечно!", "Возможно.", "Не думаю...", "Нет!",
+    "За такие вопросы у меня во дворе убивают нахуй!", "Нахуй иди!",
+    "Пиздос, тя ебет?", "У мамы своей спроси))", "А сам как думаешь?",
+    "Очевидно, что нет."
+}
+
+hook.Add("PlayerSay", "CustomChatCommands", function(ply, text)
+    local explode = string.Explode(" ", text)
+    local cmd = string.lower(explode[1])
+
+    if cmd == "/who" then
+        PrintMessage(HUD_PRINTTALK, "[" .. ply:Nick() .. ": Кто" .. string.sub(text, string.len(explode[1]) + 1) .. "?] - " .. table.Random(player.GetHumans()):Nick())
+        return ""
+    end
+
+    if cmd == "/r" then
+        PrintMessage(HUD_PRINTTALK, "[" .. ply:Nick() .. ": " .. string.sub(text, string.len(explode[1]) + 1) .. "] - " .. table.Random(Rand1))
+        return ""
+    end
+end)

@@ -3,18 +3,9 @@ local function HUD()
       if not LocalPlayer():InVehicle() then
       	local ent = LocalPlayer():GetEyeTrace().Entity
       	if IsValid(ent) and !ent:IsPlayer() then
-                  local Width, Height = surface.GetTextSize(text)
-                  local boxWidth = Width + 25
-                  local boxHeight = Height + 16
-                  
       		local entPos = ent:GetPos()
       		local entAng = ent:GetAngles()
 
-                  local w1,h1 = surface.GetTextSize(tostring(entPos))
-                  local w2, h2 = surface.GetTextSize(tostring(entAng))
-                  boxWidth = math.Max(w1,w2) + 25
-                  boxHeight = h1 + h2
-                  draw.RoundedBox(4, ScrW() - (boxWidth + 4), (ScrH()/2 - 135) - 16, boxWidth, boxHeight, Color(0, 0, 0, 150))
       		draw.SimpleTextOutlined(entPos,"Default",ScrW()-5,(ScrH() / 2) - 135,Color(255,255,255),TEXT_ALIGN_RIGHT,TEXT_ALIGN_TOP, 1, Color(0,0,0))
       		draw.SimpleTextOutlined(entAng,"Default",ScrW()-5,(ScrH() / 2) - 135 + 10,Color(255,255,255),TEXT_ALIGN_RIGHT,TEXT_ALIGN_TOP, 1, Color(0,0,0))
       	end

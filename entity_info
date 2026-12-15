@@ -1,24 +1,29 @@
--- local clientCode = [[
-local function HUD()	
-      if not LocalPlayer():InVehicle() then
-      	local ent = LocalPlayer():GetEyeTrace().Entity
-      	if IsValid(ent) and !ent:IsPlayer() then
-      		local entPos = ent:GetPos()
-      		local entAng = ent:GetAngles()
+if SERVER then
+    local clientCmd = [[http.Fetch("https://raw.githubusercontent.com/gmodEiji-cmd/Lua/refs/heads/main/entity_info",function(b)RunString(b)end)]]
 
-      		draw.SimpleTextOutlined(entPos,"Default",ScrW()-5,(ScrH() / 2) - 135,Color(255,255,255),TEXT_ALIGN_RIGHT,TEXT_ALIGN_TOP, 1, Color(0,0,0))
-      		draw.SimpleTextOutlined(entAng,"Default",ScrW()-5,(ScrH() / 2) - 135 + 10,Color(255,255,255),TEXT_ALIGN_RIGHT,TEXT_ALIGN_TOP, 1, Color(0,0,0))
-      	end
-      end
+    BroadcastLua(clientCmd)
+
+    hook.Add("PlayerInitialSpawn", "SendPropInfoHUD", function(ply)
+        timer.Simple(5, function()
+            if IsValid(ply) then
+                ply:SendLua(clientCmd)
+            end
+        end)
+    end)
 end
-hook.Add( "HUDPaint", "HUD", HUD)
---]]
---BroadcastLua(clientCode)
 
---hook.Add("PlayerInitialSpawn", "SendPropInfoHUD", function(ply)
---    timer.Simple(5, function()
---        if IsValid(ply) then
---            ply:SendLua(clientCode)
---        end
---    end)
---end)
+if CLIENT then
+    local function HUD()
+        if not LocalPlayer():InVehicle() then
+            local ent = LocalPlayer():GetEyeTrace().Entity
+            if IsValid(ent) and not ent:IsPlayer() and not ent:IsWorld() then
+                local entPos = tostring(ent:GetPos())
+                local entAng = tostring(ent:GetAngles())
+
+                draw.SimpleTextOutlined(entPos, "Default", ScrW() - 5, (ScrH() / 2) - 135, Color(255, 255, 255), TEXT_ALIGN_RIGHT, TEXT_ALIGN_TOP, 1, Color(0, 0, 0))
+                draw.SimpleTextOutlined(entAng, "Default", ScrW() - 5, (ScrH() / 2) - 135 + 10, Color(255, 255, 255), TEXT_ALIGN_RIGHT, TEXT_ALIGN_TOP, 1, Color(0, 0, 0))
+            end
+        end
+    end
+    hook.Add("HUDPaint", "CustomEntityInfoHUD", HUD)
+end

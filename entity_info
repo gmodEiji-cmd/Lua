@@ -1,4 +1,4 @@
-local clientCode = [[
+-- local clientCode = [[
       local function HUD()	
       --	draw.DrawText("", "DermaLarge", ScrW() / 2 - 320, ScrH() - 72, Color(255, 216, 0, 255))
       	--[[ local ply = LocalPlayer()
@@ -62,13 +62,13 @@ local clientCode = [[
       	end
       end
       hook.Add( "HUDPaint", "HUD", HUD )
-]]
-BroadcastLua(clientCode)
+--]]
+--BroadcastLua(clientCode)
 
-hook.Add("PlayerInitialSpawn", "SendPropInfoHUD", function(ply)
-    timer.Simple(5, function()
-        if IsValid(ply) then
-            ply:SendLua(clientCode)
-        end
-    end)
-end)
+--hook.Add("PlayerInitialSpawn", "SendPropInfoHUD", function(ply)
+--    timer.Simple(5, function()
+--        if IsValid(ply) then
+--            ply:SendLua(clientCode)
+--        end
+--    end)
+--end)

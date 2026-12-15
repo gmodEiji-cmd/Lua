@@ -1,41 +1,12 @@
 -- local clientCode = [[
       local function HUD()	
       	if not LocalPlayer():InVehicle() then
-      		local hit = LocalPlayer():GetEyeTrace().HitPos:ToScreen()
       		local ent = LocalPlayer():GetEyeTrace().Entity
-      		
-      		hit.x = ScrW() / 2
-      		hit.y = ScrH() / 2
-      		
-      		surface.SetDrawColor( 0, 0, 0, 255 )
-      		
-      		surface.DrawRect( hit.x - 1, hit.y - 3, 3, 1 )
-      		surface.DrawRect( hit.x - 1, hit.y + 3, 3, 1 )
-      		surface.DrawRect( hit.x - 3, hit.y - 1, 1, 3 )
-      		surface.DrawRect( hit.x + 3, hit.y - 1, 1, 3 )
-      		
-      		hit.x = ScrW() / 2
-      		hit.y = ScrH() / 2
-      		
-      		surface.SetDrawColor( 0, 0, 0, 255 )
-      		
-      		surface.DrawRect( hit.x - 1, hit.y - 9, 3, 6 )
-      		surface.DrawRect( hit.x - 1, hit.y + 4, 3, 6 )
-      		surface.DrawRect( hit.x - 9, hit.y - 1, 6, 3 )
-      		surface.DrawRect( hit.x +4, hit.y - 1, 6, 3 )
-      		
-      		surface.SetDrawColor( 255, 255, 255, 255 )
-      		
-      		surface.DrawRect( hit.x, hit.y - 8, 1, 5 )
-      		surface.DrawRect( hit.x, hit.y + 4, 1, 5 )
-      		surface.DrawRect( hit.x - 8, hit.y, 5, 1 )
-      		surface.DrawRect( hit.x + 4, hit.y, 5, 1 )
-      
       		if IsValid(ent) and !ent:IsPlayer() then
       			local entPos = ent:GetPos()
       			local entAng = ent:GetAngles()
-      			draw.SimpleTextOutlined(entPos,"Default",ScrW()-5,ScrH()/2.8,Color(255,255,255),TEXT_ALIGN_RIGHT,TEXT_ALIGN_TOP, 1, Color(0,0,0))
-      			draw.SimpleTextOutlined(entAng,"Default",ScrW()-5,ScrH()/2.8+10,Color(255,255,255),TEXT_ALIGN_RIGHT,TEXT_ALIGN_TOP, 1, Color(0,0,0))
+      			draw.SimpleTextOutlined(entPos,"Default",ScrW()-5,(ScrH() / 2) - 135,Color(255,255,255),TEXT_ALIGN_RIGHT,TEXT_ALIGN_TOP, 1, Color(0,0,0))
+      			draw.SimpleTextOutlined(entAng,"Default",ScrW()-5,(ScrH() / 2) - 135 + 10,Color(255,255,255),TEXT_ALIGN_RIGHT,TEXT_ALIGN_TOP, 1, Color(0,0,0))
       		end
       	end
       end

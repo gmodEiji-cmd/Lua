@@ -1,28 +1,6 @@
 -- local clientCode = [[
       local function HUD()	
-      --	draw.DrawText("", "DermaLarge", ScrW() / 2 - 320, ScrH() - 72, Color(255, 216, 0, 255))
-      	--[[ local ply = LocalPlayer()
-      	local HP = ply:Health()
-      	local Armor = ply:Armor()
-      	if HP > 100 then HP2 = 100 else HP2 = HP end
-      	 --avatar image place thing
-      	draw.RoundedBox( 1, 5, ScrH() - 73, 300, 59, Color(80,80,80,155) )
-      	surface.SetTexture(0)
-      	surface.SetDrawColor(125, 125, 125, 255 ) 
-      	av = vgui.Create("AvatarImage")
-      	av:SetPos(20,ScrH() - 73)
-      	av:SetSize(59, 59)
-      	av:SetPlayer( ply, 64 )
-      	draw.RoundedBox( 4, 90, ScrH() - 65, 200, 20, Color(40, 40, 40, 120 ))
-      	draw.RoundedBox( 4, 90, ScrH() - 65, math.Clamp( HP2, 3, 200)*2, 20, Color( 220, 108, 108, 255 ))
-      	draw.DrawText("HP:", "DermaDefaultBold", 110, ScrH() - 62, Color(255, 216, 0, 255))
-      	draw.DrawText(HP, "DermaDefaultBold", 130, ScrH() - 62, Color(255, 216, 0, 255))
-      	draw.RoundedBox( 4, 90, ScrH() - 40, 200, 20, Color(40, 40, 40, 120 ))
-      	draw.RoundedBox( 4, 90, ScrH() - 40, math.Clamp( Armor, 3, 200)*2, 20, Color( 160, 160, 160, 255 ))
-      	draw.DrawText("Armor:", "DermaDefaultBold", 110, ScrH() - 38, Color(255, 216, 0, 255))
-      	draw.DrawText(Armor, "DermaDefaultBold", 151, ScrH() - 38, Color(255, 216, 0, 255)) ]]
-      	
-      	if not LocalPlayer():InVehicle() and GetConVar("rb_crosshair"):GetBool() then
+      	if not LocalPlayer():InVehicle() then
       		local hit = LocalPlayer():GetEyeTrace().HitPos:ToScreen()
       		local ent = LocalPlayer():GetEyeTrace().Entity
       		
